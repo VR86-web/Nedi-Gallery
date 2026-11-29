@@ -76,15 +76,17 @@ class ProductEnquiryTests(TestCase):
         response = self.client.get(self.detail_url)
         html = response.content.decode()
 
-        for social_url in (
-            'https://www.threads.com/@raneddi',
-            'https://www.facebook.com/raneddi',
-            'https://www.linkedin.com/in/nadezhda-racheva-502673296',
+        self.assertEqual(html.count('<p>@RANEDDI</p>'), 2)
+
+        for social_url, expected_count in (
+            ('https://www.threads.com/@raneddi', 4),
+            ('https://www.facebook.com/raneddi', 3),
+            ('https://www.linkedin.com/in/nadezhda-racheva-502673296', 3),
         ):
             with self.subTest(social_url=social_url):
                 self.assertEqual(
                     html.count(f'href="{social_url}"'),
-                    3,
+                    expected_count,
                 )
 
     def test_valid_submission_sends_product_enquiry_and_confirmation(self):
