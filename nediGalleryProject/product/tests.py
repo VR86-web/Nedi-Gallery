@@ -1,12 +1,14 @@
 import smtplib
+import tempfile
 from decimal import Decimal
 from unittest.mock import patch
 
 from django.core import mail
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
-from nediGalleryProject.product.models import Category, Product
+from nediGalleryProject.product.models import Category, Product, ProductImage
 
 
 @override_settings(
@@ -182,3 +184,36 @@ class ProductEnquiryTests(TestCase):
 
         self.assertEqual(response.status_code, 403)
         self.assertEqual(mail.outbox, [])
+
+
+class ProductGalleryTests(TestCase):
+    def test_product_detail_shows_all_gallery_images_in_both_sliders(self):
+        with tempfile.TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                category = Category.objects.create(name='Accessories')
+                product = Product.objects.create(
+                    name='Silver Necklace',
+                    category=category,
+                )
+                first_image = ProductImage.objects.create(
+                    product=product,
+                    image=SimpleUploadedFile(
+                        'detail-one.jpg', b'first-image', content_type='image/jpeg'
+                    ),
+                )
+                second_image = ProductImage.objects.create(
+                    product=product,
+                    image=SimpleUploadedFile(
+                        'detail-two.jpg', b'second-image', content_type='image/jpeg'
+                    ),
+                )
+
+                response = self.client.get(product.get_absolute_url())
+
+                self.assertEqual(response.status_code, 200)
+                for image_url in (
+                    first_image.image.url,
+                    second_image.image.url,
+                ):
+                    with self.subTest(image_url=image_url):
+                        self.assertEqual(response.content.decode().count(image_url), 2)

@@ -10,12 +10,6 @@ class Product(models.Model):
         max_length=50,
     )
 
-    picture = models.ImageField(
-        upload_to='products/',
-        null=True,
-        blank=True,
-    )
-
     price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -84,6 +78,27 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def primary_image(self):
+        return next(iter(self.gallery_images.all()), None)
+
+
+class ProductImage(models.Model):
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name='gallery_images',
+    )
+    image = models.ImageField(
+        upload_to='products/gallery/',
+    )
+
+    class Meta:
+        ordering = ['id']
+
+    def __str__(self):
+        return f'{self.product.name} image {self.pk}'
 
 
 class Collection(models.Model):

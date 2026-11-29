@@ -27,7 +27,7 @@ class ProductListView(ListView):
     context_object_name = 'products'
 
     def get_queryset(self):
-        queryset = Product.objects.all()
+        queryset = Product.objects.prefetch_related('gallery_images')
 
         category_slug = self.kwargs.get('category_slug')
         collection_slug = self.kwargs.get('collection_slug')
@@ -74,6 +74,7 @@ class ProductListView(ListView):
 
 class SingleProductView(DetailView):
     model = Product
+    queryset = Product.objects.prefetch_related('gallery_images')
     template_name = 'product/product-single.html'
     context_object_name = 'product'
 

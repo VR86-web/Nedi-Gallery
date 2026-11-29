@@ -7,6 +7,7 @@ from nediGalleryProject.product.models import Product, Collection
 class IndexView(ListView):
     template_name = 'main/index.html'
     model = Product
+    queryset = Product.objects.prefetch_related('gallery_images')
     context_object_name = 'products'
     paginate_by = None
 

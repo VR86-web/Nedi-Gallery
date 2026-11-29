@@ -24,20 +24,22 @@
                 <div class="col-md-6 col-sm-12 col-12">
                     <div id="slider" class="flexslider">
                         <ul class="slides">
-                            <li>
-                                {% if product.picture %}
-                                    <img src="{{ product.picture.url }}" alt="{{ product.name }}">
-                                {% endif %}
-                            </li>
+                            {% for gallery_image in product.gallery_images.all %}
+                                <li>
+                                    <img src="{{ gallery_image.image.url }}"
+                                         alt="{{ product.name }} - image {{ forloop.counter }}">
+                                </li>
+                            {% endfor %}
                         </ul>
                     </div>
                     <div id="carousel" class="flexslider">
                         <ul class="slides">
-                            <li>
-                                {% if product.picture %}
-                                    <img src="{{ product.picture.url }}" alt="{{ product.name }}">
-                                {% endif %}
-                            </li>
+                            {% for gallery_image in product.gallery_images.all %}
+                                <li>
+                                    <img src="{{ gallery_image.image.url }}"
+                                         alt="{{ product.name }} - image {{ forloop.counter }}">
+                                </li>
+                            {% endfor %}
                         </ul>
                     </div>
                 </div>

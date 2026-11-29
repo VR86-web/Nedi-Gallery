@@ -61,11 +61,13 @@
                                         <a href="{{ product.get_absolute_url }}"
                                            class="wp-post-image">
 
-                                            {% if product.picture %}
+                                            {% with product.primary_image as primary_image %}
+                                            {% if primary_image %}
                                                 <img class="image-cover"
-                                                     src="{{ product.picture.url }}"
+                                                     src="{{ primary_image.image.url }}"
                                                      alt="{{ product.name }}">
                                             {% endif %}
+                                            {% endwith %}
 
                                         </a>
 
