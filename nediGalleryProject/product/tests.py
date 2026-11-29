@@ -53,6 +53,40 @@ class ProductEnquiryTests(TestCase):
         self.assertContains(response, 'name="csrfmiddlewaretoken"')
         self.assertNotContains(response, 'ADD TO CART')
 
+    def test_product_page_social_links_share_the_current_page(self):
+        response = self.client.get(self.detail_url)
+        share_url = response.wsgi_request.build_absolute_uri().replace(
+            ':', '%3A'
+        )
+
+        self.assertContains(
+            response,
+            f'https://www.facebook.com/sharer/sharer.php?u={share_url}',
+        )
+        self.assertContains(
+            response,
+            f'https://www.linkedin.com/sharing/share-offsite/?url={share_url}',
+        )
+        self.assertContains(
+            response,
+            'href="https://www.threads.com/@raneddi"',
+        )
+
+    def test_base_social_links_are_populated_in_desktop_and_mobile_panels(self):
+        response = self.client.get(self.detail_url)
+        html = response.content.decode()
+
+        for social_url in (
+            'https://www.threads.com/@raneddi',
+            'https://www.facebook.com/raneddi',
+            'https://www.linkedin.com/in/nadezhda-racheva-502673296',
+        ):
+            with self.subTest(social_url=social_url):
+                self.assertEqual(
+                    html.count(f'href="{social_url}"'),
+                    3,
+                )
+
     def test_valid_submission_sends_product_enquiry_and_confirmation(self):
         response = self.client.post(self.enquiry_url, self.valid_data)
 

@@ -6,14 +6,17 @@
 
     <!--title detail-->
     <div class="title-page"
-         style="background-image: url('{% static 'background_pics/you-can-do-it.jpg' %}');background-position: center center;background-size: cover;">
+        {% if background_picture %}
+         style="background-image: url('{{ background_picture.url }}');"
+     {% else %}
+         style="background-image: url('{% static 'background_pics/shop_banner_956x406.jpg' %}');"
+     {% endif %}>
         <div class="container">
-            <div class="row">
-                <div class=" col-md-6 inner-title-page">
-                    <h1>Shop</h1>
-                    <p><span>Home</span> / Shop / Product Single</p>
-                </div>
+        <div class="row">
+            <div class="col-md-6 inner-title-page">
+                <h2>{{ product.name }}</h2>
             </div>
+        </div>
         </div>
     </div>
     <!--end title detail-->
@@ -44,19 +47,39 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-12 col-12 content-product">
-                    <h2>{{ product.name }} | €{{ product.price }}</h2>
+                    <h2>{{ product.name }} </h2>
 
                     <p>{{ product.short_description }}</p>
                     <div class="infor-product">
-                        <p><span>Category: </span>{{ product.category }}</p>
-                        <p><span>Tag: </span>{{ product.tag }}</p>
+                        <p><span>Category: </span><a href="{{ product.category.get_absolute_url }}">
+                                                {{ product.category }}
+                                            </a></p>
+                        <p><span>Collection: </span><a href="{{ product.collection.get_absolute_url }}">
+                                        {{ product.collection.name }}
+                                    </a></p>
                         <p><span>Share: </span>
-                            <a href=""><i class="fab fa-facebook"></i></a>
-                            <a href=""><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Share on Facebook">
+                                <i class="fab fa-facebook" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri|urlencode }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Share on LinkedIn">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.threads.com/@raneddi"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Threads">
+                                <i class="fas fa-at" aria-hidden="true"></i>
+                            </a>
                             <a href="https://www.instagram.com/raneddi?igsh=MXI0cTFwOXpwbWJpMQ=="
                                target="_blank"
                                rel="noopener noreferrer">
-                                <i class="fab fa-instagram"></i>
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
                             </a>
                     </div>
                     <div>
