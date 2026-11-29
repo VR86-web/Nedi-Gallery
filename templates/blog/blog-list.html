@@ -31,7 +31,11 @@
                             <h5 class="card-title blog-list-title">
                                 <a href="{{ blog.get_absolute_url }}">{{ blog.title|truncatechars:32 }}</a>
                             </h5>
-                            <p class="card-text">{{ blog.content|truncatewords:30 }}</p>
+                            {% if blog.content %}
+                                <p class="card-text">{{ blog.content|truncatewords:30 }}</p>
+                            {% elif blog.pdf_file %}
+                                <p class="card-text">PDF article</p>
+                            {% endif %}
                         </div>
                         <div class="card-body blog-list-meta">
                             <span>{{ blog.published|date:"jS F Y" }}</span>

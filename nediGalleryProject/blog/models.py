@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.validators import FileExtensionValidator
 from django.utils import timezone
 from django.urls import reverse
 from django.utils.text import slugify
@@ -18,7 +19,22 @@ class Blog(models.Model):
         upload_to='blog_pictures/'
         )
     
-    content = models.TextField()
+    content = models.TextField(
+        blank=True,
+        help_text='Optional when you upload a PDF article.',
+    )
+
+    pdf_file = models.FileField(
+        upload_to='blog_documents/',
+        blank=True,
+        validators=[FileExtensionValidator(allowed_extensions=['pdf'])],
+        help_text='Optional PDF to convert into article text and images.',
+    )
+
+    pdf_html = models.TextField(
+        blank=True,
+        editable=False,
+    )
 
     published = models.DateTimeField(
         default=timezone.now

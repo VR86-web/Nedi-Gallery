@@ -26,9 +26,11 @@
                     <a href=""> <i
                         class="far fa-calendar-alt">&nbsp;</i> {{ blog.published|date:"F j, Y" }}</a>
                     <h2>{{ blog.title }}</h2>
-                    <p>
+                    {% if blog.pdf_file %}
+                        <div class="blog-pdf-content">{{ pdf_article_html }}</div>
+                    {% else %}
                         {{ blog.content|linebreaks }}
-                    </p>
+                    {% endif %}
 
                     <div class="slide-blog-single">
                         <div class="row control-slide-blog-single d-flex justify-content-between">
