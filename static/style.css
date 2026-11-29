@@ -2659,6 +2659,7 @@ i {
 	background: white;
 	opacity:    0.7;
 	display:    none;
+	pointer-events: none;
 }
 
 .product .card .card-img-top .wp-post-image {

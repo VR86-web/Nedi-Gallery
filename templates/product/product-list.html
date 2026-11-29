@@ -58,7 +58,7 @@
 
                                     <div class="card-img-top">
 
-                                        <a href="{{ product.get_absolute_url }}"
+                                        <a href="{% url 'product:single-product' slug=product.slug %}"
                                            class="wp-post-image">
 
                                             {% with product.primary_image as primary_image %}
