@@ -5,6 +5,7 @@ import pymupdf
 from PIL import Image
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
+from django.urls import reverse
 from django.utils import timezone
 
 from nediGalleryProject.blog.admin import BlogAdminForm
@@ -12,6 +13,35 @@ from nediGalleryProject.blog.models import Blog
 
 
 class BlogDocumentTests(TestCase):
+    def test_blog_list_picture_links_to_single_blog(self):
+        with tempfile.TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                image_buffer = BytesIO()
+                Image.new('RGB', (2, 2), 'red').save(image_buffer, format='PNG')
+                blog = Blog.objects.create(
+                    title='A blog post',
+                    picture=SimpleUploadedFile(
+                        'cover.png',
+                        image_buffer.getvalue(),
+                        content_type='image/png',
+                    ),
+                    pdf_file=SimpleUploadedFile(
+                        'article.pdf', b'pdf file', content_type='application/pdf'
+                    ),
+                )
+
+                response = self.client.get(reverse('blog:blog-list'))
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(
+                    response,
+                    f'<a href="{blog.get_absolute_url()}">'
+                    f'<img src="{blog.picture.url}" class="card-img-top" '
+                    f'alt="{blog.title}"></a>',
+                    html=True,
+                )
+                self.assertNotContains(response, 'PDF article')
+
     def test_uploaded_pdf_is_converted_to_article_text_and_images(self):
         with tempfile.TemporaryDirectory() as media_root:
             with override_settings(MEDIA_ROOT=media_root):

@@ -25,7 +25,9 @@
                 <div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-6">
                     <div class="card blog-list-card h-100">
                         {% if blog.picture %}
-                            <img src="{{ blog.picture.url }}" class="card-img-top" alt="{{ blog.title }}">
+                            <a href="{{ blog.get_absolute_url }}">
+                                <img src="{{ blog.picture.url }}" class="card-img-top" alt="{{ blog.title }}">
+                            </a>
                         {% endif %}
                         <div class="card-body">
                             <h5 class="card-title blog-list-title">
@@ -33,8 +35,6 @@
                             </h5>
                             {% if blog.content %}
                                 <p class="card-text">{{ blog.content|truncatewords:30 }}</p>
-                            {% elif blog.pdf_file %}
-                                <p class="card-text">PDF article</p>
                             {% endif %}
                         </div>
                         <div class="card-body blog-list-meta">
